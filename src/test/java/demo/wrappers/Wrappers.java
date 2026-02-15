@@ -16,7 +16,27 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 public class Wrappers {
-    /*
-     * Write your selenium wrappers here
-     */
+    WebDriver driver;
+    WebDriverWait wait;
+
+    //constructor
+    public Wrappers(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+    }
+
+    public void sendKeys(WebElement element, String text) {
+       
+        element.clear();
+        element.sendKeys(text);
+        element.sendKeys(Keys.ENTER);
+    }
+
+    public void click(WebElement element) {
+        
+        wait.until(ExpectedConditions.elementToBeClickable(element));
+        element.click();
+        System.out.println("Element clicked");
+    }
+    
 }
